@@ -1,0 +1,105 @@
+:root {  
+    /*fundo*/
+    --cinzaescuro: #232323;
+    --cinzaclaro: #373739;
+    /*texto*/
+    --white: #fae8e7;
+    /*cores*/
+    --primary: #d42d49;
+    --halftone: #f13c81;
+    --secondary: #cb50e1;   
+    /*container*/
+    --corlista: #4f324d;
+    /*gradiente*/
+    --gradientelegal: linear-gradient(135deg, var(--primary), var(--secondary));
+
+}
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:'Gill Sans MT', 'Trebuchet MS', sans-serif
+      }
+      
+      body {
+        background: var(--cinzaclaro);
+        color: #e2e8f0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .container {
+        background: var(--cinzaescuro);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 16px;
+        border: 3px solid var(--cinzaescuro);
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        transition: transform 0.3s ease;
+      }
+      
+      .container:hover {
+        transform: translateY(-5px);
+      }
+      
+      img {
+        width: 130px;
+        border-radius: 30%;
+        border: 3px solid var(--halftone);
+        margin-bottom: 15px;
+      }
+      
+      h1 {
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+      
+      p {
+        opacity: 0.9;
+        margin-bottom: 20px;
+      }
+      
+      h2 {
+        margin: 25px 0 10px;
+        color: var(--primary);
+        font-size: 20px;
+      }
+      
+      ul {
+        list-style: none;
+      }
+
+      a{
+        text-decoration: none;
+        color: var(--halftone);
+      }
+
+      li {
+        background: var(--cinzaclaro);
+        margin: 10px 0;
+        padding: 12px;
+        border-radius: 8px;
+        border: 2px solid var(--cinzaescuro);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        transition: transform 0.3s ease;
+      }
+      
+     /* li:hover {
+        background: #38bdf8;
+        color: #0f172a;
+        transform: scale(1.03);
+      } */
+      
+      @media (max-width: 600px) {
+        .container {
+          padding: 25px;
+        }
+      }
