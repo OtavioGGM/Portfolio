@@ -1,0 +1,277 @@
+/* 
+1) PALETA (--paleta-*)
+Cores brutas, fixas, independentes de tema. Nunca usadas direto nos
+componentes — servem apenas para compor a camada semântica abaixo.
+
+2) TOKENS SEMÂNTICOS (--bg-*, --cor-*, --border-*, --sombra, --transicao-*)
+Representam o PAPEL de uso (fundo, texto, borda, estado de hover...).
+e essa camada que muda de valor dentro de [data-theme="light"];
+a paleta em si permanece intacta.
+
+Categorias, em ordem: paleta → fundo → cor de texto/acento → borda →
+estado de interacao (hover) → sombra → layout → transicao.
+ */
+
+:root {
+  /*Paleta (base) */
+  --paleta-dourado-light: #d078ff;
+  --paleta-dourado-dark:  #5900b8;
+  --paleta-azul-light: #e035e0;
+  --paleta-azul-dark:  #c60fab;
+  --paleta-branco:      #F0F0ED;
+  --paleta-cinza:   #232323;
+
+  /* tema escuro */
+
+  /*fundo / superficies */
+  --bg-body: var(--paleta-cinza);
+  --bg-image: url('imagens/PNG/isaacWallpaper.png');
+  --bg-btn: #2323236c; /* fundo do botao em repouso */
+
+  /* Cor de texto / destaque (multiuso, tambem aplicada em bordas, ver comentario) */
+  --cor-texto: var(--paleta-branco);
+  --cor-destaque-1: var(--paleta-dourado-dark); /* bordas de nav/.container; texto do botao no hover */
+  --cor-destaque-2: var(--paleta-dourado-light);  /* borda da imagem; texto de botao, links e rodape */
+  --cor-destaque-3: var(--paleta-azul-light); /* titulo h2; cursor do efeito .escreve_apaga */
+
+  /* borda */
+  --border-btn: var(--paleta-azul-dark); /* borda do botao em repouso */
+
+  /* hover */
+  --bg-hover: #434142;
+  --border-hover: var(--paleta-azul-light);
+  --texto-hover: var(--paleta-azul-light);
+
+  /* sombra */
+  --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.4);
+
+  /* Layout */
+  --nav-height: 4rem;
+
+  /* transicao */
+  --transicao-base: 0.3s ease; /* transform: nav, .container, button */
+  --transicao-slow: 0.5s ease; /* cor/borda dos links do nav no hover */
+  }
+
+  [data-theme="light"] {
+  /*fundo / superficies */
+  --bg-body: var(--paleta-branco);
+  --bg-image: url('imagens/PNG/isaacLlightWallpaper.png');
+  --bg-btn: #dfdede6c;
+
+  /*texto / destaque */
+  --cor-texto: var(--paleta-cinza);
+  --cor-destaque-1: var(--paleta-azul-dark);
+  --cor-destaque-2: var(--paleta-azul-light);
+  --cor-destaque-3: var(--paleta-dourado-dark);
+
+  /*Borda*/
+  --border-btn: var(--paleta-dourado-light);
+
+  /*hover */
+  --bg-hover: var(--paleta-branco);
+  --border-hover: var(--paleta-dourado-dark);
+  --texto-hover: var(--paleta-dourado-dark);
+
+  /* Sombra */
+  --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.6);
+}
+
+html {
+  font-size: clamp(100%, 0.9rem + 0.5vw, 118%);
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Gill Sans MT', 'Trebuchet MS', sans-serif;
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to   { background-position: 25rem 25rem; }
+}
+
+body {
+  align-items: flex-start; /* alinha ao inicio em vez de centralizar */
+  justify-content: center;
+  min-height: 100dvh;
+  padding-top: calc(var(--nav-height) + 2rem); /* respiro abaixo do nav */
+
+  margin: 0;
+  overflow-y: auto;
+
+  background-color: var(--bg-body);
+  color: var(--cor-texto);
+  background-image: var(--bg-image);
+
+  background-repeat: repeat;
+  background-size: clamp(16rem, 40vw, 21.875rem); /* min/max em rem, escala em vw */
+  animation: drift 60s linear infinite;
+}
+
+.algum-card {
+  box-shadow: var(--sombra);
+}
+
+nav {
+  background-color: var(--bg-body);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 100;
+
+  box-shadow: var(--sombra);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-radius: 1rem;
+  border: 0.1875rem solid var(--cor-destaque-1);
+  transition: transform var(--transicao-base);
+}
+  nav .logo {
+    color: var(--cor-texto);
+    padding: 0.875rem 1rem;
+    font-weight: bold;
+  }
+      nav .menu-links {
+      display: flex;
+    }
+      nav a {
+        color: var(--cor-texto);
+        text-decoration: none;
+        padding: 0.875rem 1.875rem;
+        border: 0.1875rem solid transparent; /* reserva o mesmo espaco do hover, evita "pulo" de layout */
+        transition: background-color var(--transicao-slow), border-color var(--transicao-slow);
+      }
+        nav:hover {
+          transform: translateY(0.3125rem);
+        }
+          nav a:hover {
+            background-color: var(--bg-hover);
+            border-color: var(--border-hover);
+          }
+
+.container {
+  margin: 2rem auto; /*centraliza e espaca um conteiner do outro*/
+  display: flex;         /* Ativa o flexbox interno */
+  flex-direction: column; /* empilha os itens */
+  align-items: center;    /* Centraliza as divs e textos internamente */
+
+  background-color: var(--bg-body);
+  backdrop-filter: blur(0.625rem);
+  padding: 2.5rem;
+  border-radius: 1rem;
+  border: 0.1875rem solid var(--cor-destaque-1);
+  width: calc(100% - 9.375rem);
+  max-width: 80%;
+  text-align: center;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao-base);
+}
+  .container:hover {
+    transform: translateY(-0.3125rem);
+  }
+
+img {
+  width: 8.125rem;
+  border-radius: 30%; /* proporcao, mantem % */
+  border: 0.1875rem solid var(--cor-destaque-2);
+  margin-bottom: 0.9375rem;
+}
+
+h1 {
+  color: var(--cor-texto);
+  margin-bottom: 0.625rem;
+  font-size: 2.5rem;
+  font-weight: 900;
+}
+
+p {
+  margin-top: 0.625rem;
+  font-size: 1.25rem;
+}
+
+h2 {
+  margin: 0 0rem 0.625rem;
+  color: var(--cor-destaque-3);
+  font-size: 2rem;
+  font-weight: 400;
+
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.escreve_apaga {
+  border-right: 0.125rem solid var(--cor-destaque-3);
+  padding-right: 0.2rem;
+  animation: piscar 0.75s step-end infinite;
+}
+  @keyframes piscar {
+    from, to { border-color: transparent }
+    50% { border-color: var(--cor-destaque-3); }
+  }
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: var(--cor-destaque-2);
+}
+
+button {
+  background-color: var(--bg-btn);
+  border-radius: 0.5rem;
+  border: 0.125rem solid var(--border-btn);
+
+  color: var(--paleta-dourado-light);
+
+  margin: 0.625rem 0;
+  padding: 0.75rem;
+
+  cursor: pointer;
+
+  box-shadow: var(--sombra);
+  transition: background-color var(--transicao-base), border-color var(--transicao-base),
+  color var(--transicao-base), transform var(--transicao-base);
+}
+  button:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-hover);
+    color: var(--texto-hover);
+    transform: scale(1.05);
+  }
+
+@media (max-width: 37.5em) { /* 600px em 'em', respeita zoom do navegador */
+  .container {
+    padding: 1.5625rem;
+  }
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--cor-destaque-2);
+
+  border-top: 0.0625rem solid var(--cor-destaque-2);
+
+  /* Forca o footer a ocupar 100% da largura da tela */
+  width: 100%;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+
+  /* Estilizacao discreta */
+  background-color: color-mix(in srgb, var(--bg-body) 80%, transparent);
+  padding: 1.5rem 0;
+  margin-top: auto; /* empurra o footer pro fim se usar flexbox no body */
+}
