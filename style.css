@@ -1,46 +1,49 @@
 /* 
-1) PALETA (--paleta-*)
+1) COR (--cor-*)
 Cores brutas, fixas, independentes de tema. Nunca usadas direto nos
 componentes — servem apenas para compor a camada semântica abaixo.
 
 2) TOKENS SEMÂNTICOS (--bg-*, --cor-*, --border-*, --sombra, --transicao-*)
 Representam o PAPEL de uso (fundo, texto, borda, estado de hover...).
 e essa camada que muda de valor dentro de [data-theme="light"];
-a paleta em si permanece intacta.
+a cor em si permanece intacta.
 
-Categorias, em ordem: paleta → fundo → cor de texto/acento → borda →
+Categorias, em ordem: cor → fundo → cor de texto/acento → borda →
 estado de interacao (hover) → sombra → layout → transicao.
  */
 
 :root {
   /*Paleta (base) */
-  --paleta-dourado-light: #d078ff;
-  --paleta-dourado-dark:  #5900b8;
-  --paleta-azul-light: #e035e0;
-  --paleta-azul-dark:  #c60fab;
-  --paleta-branco:      #F0F0ED;
-  --paleta-cinza:   #232323;
+  --cor-roxo-light: #d078ff;
+  --cor-roxo-dark:  #5900b8;
+  --cor-rosa-light: #e035e0;
+  --cor-rosa-dark:  #c60fab;
+  --cor-branco:      #F0F0ED;
+  --cor-cinza:   #232323;
 
   /* tema escuro */
 
   /*fundo / superficies */
-  --bg-body: var(--paleta-cinza);
+  --bg-body: var(--cor-cinza);
   --bg-image: url('imagens/PNG/isaacWallpaper.png');
   --bg-btn: #2323236c; /* fundo do botao em repouso */
 
   /* Cor de texto / destaque (multiuso, tambem aplicada em bordas, ver comentario) */
-  --cor-texto: var(--paleta-branco);
-  --cor-destaque-1: var(--paleta-dourado-dark); /* bordas de nav/.container; texto do botao no hover */
-  --cor-destaque-2: var(--paleta-dourado-light);  /* borda da imagem; texto de botao, links e rodape */
-  --cor-destaque-3: var(--paleta-azul-light); /* titulo h2; cursor do efeito .escreve_apaga */
+  --cor-texto: var(--cor-branco);
+  --cor-destaque-1: var(--cor-roxo-dark); /* bordas de nav/.container; texto do botao no hover */
+  --cor-destaque-2: var(--cor-roxo-light);  /* borda da imagem; texto de botao, links e rodape */
+  --cor-destaque-3: var(--cor-rosa-light); /* titulo h2; cursor do efeito .escreve_apaga */
+
+  /* icone */
+  --icone-tema: <i class="ri-moon-fill"></i>
 
   /* borda */
-  --border-btn: var(--paleta-azul-dark); /* borda do botao em repouso */
+  --border-btn: var(--cor-rosa-dark); /* borda do botao em repouso */
 
   /* hover */
   --bg-hover: #434142;
-  --border-hover: var(--paleta-azul-light);
-  --texto-hover: var(--paleta-azul-light);
+  --border-hover: var(--cor-rosa-light);
+  --texto-hover: var(--cor-rosa-light);
 
   /* sombra */
   --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.4);
@@ -55,23 +58,26 @@ estado de interacao (hover) → sombra → layout → transicao.
 
   [data-theme="light"] {
   /*fundo / superficies */
-  --bg-body: var(--paleta-branco);
+  --bg-body: var(--cor-branco);
   --bg-image: url('imagens/PNG/isaacLlightWallpaper.png');
   --bg-btn: #dfdede6c;
 
   /*texto / destaque */
-  --cor-texto: var(--paleta-cinza);
-  --cor-destaque-1: var(--paleta-azul-dark);
-  --cor-destaque-2: var(--paleta-azul-light);
-  --cor-destaque-3: var(--paleta-dourado-dark);
+  --cor-texto: var(--cor-cinza);
+  --cor-destaque-1: var(--cor-rosa-dark);
+  --cor-destaque-2: var(--cor-rosa-light);
+  --cor-destaque-3: var(--cor-roxo-dark);
+
+  /* icone */
+  --icone-tema: <i class="ri-moon-fill"></i>
 
   /*Borda*/
-  --border-btn: var(--paleta-dourado-light);
+  --border-btn: var(--cor-roxo-light);
 
   /*hover */
-  --bg-hover: var(--paleta-branco);
-  --border-hover: var(--paleta-dourado-dark);
-  --texto-hover: var(--paleta-dourado-dark);
+  --bg-hover: var(--cor-branco);
+  --border-hover: var(--cor-roxo-dark);
+  --texto-hover: var(--cor-roxo-dark);
 
   /* Sombra */
   --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.6);
@@ -232,7 +238,7 @@ button {
   border-radius: 0.5rem;
   border: 0.125rem solid var(--border-btn);
 
-  color: var(--paleta-dourado-light);
+  color: var(--cor-roxo-light);
 
   margin: 0.625rem 0;
   padding: 0.75rem;
