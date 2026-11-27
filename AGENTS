@@ -1,0 +1,209 @@
+# Portfólio Otávio Gasparetto (OtavioGGM)
+
+Site de portfólio pessoal, estático, de uma página só. HTML + CSS + JavaScript puros. Sem framework, sem build, sem dependências npm.
+
+> **Para IAs / assistentes:** leia este arquivo inteiro antes de sugerir qualquer mudança. Ele descreve a estrutura, as convenções e os pontos sensíveis do projeto. Se precisar do código real de um arquivo, peça só aquele arquivo, não todos.
+
+---
+
+## 1. Visão geral
+
+- **Dono:** Otávio Gasparetto, estudante de Análise e Desenvolvimento de Sistemas.
+- **Idioma do site e dos comentários:** português do Brasil (`lang="pt-br"`).
+- **Objetivo:** apresentar quem é, projetos e contatos.
+- **Tom visual:** escuro por padrão, roxo e rosa como destaque, wallpaper em movimento no fundo, cards flutuantes.
+- **Hospedagem:** estática (GitHub Pages / Vercel). Nenhum backend.
+
+## 2. Estrutura de arquivos
+
+```
+/
+├── index.html      # estrutura e conteúdo
+├── style.css       # todo o visual, com tokens de tema
+├── script.js       # menu injetado, troca de tema, efeito de digitação
+└── imagens/
+    └── PNG/
+        ├── isaacWallpaper.png        # wallpaper tema escuro
+        └── isaacLlightWallpaper.png  # wallpaper tema claro (o "LL" é do nome real do arquivo)
+```
+
+Observação: o `index.html` tem uma imagem de perfil comentada que aponta para `imagens/PNGs/...` (com **s**). A pasta usada no CSS é `imagens/PNG/` (sem **s**). Confirmar o nome real da pasta antes de mexer em caminhos.
+
+## 3. Stack e restrições
+
+- HTML5, CSS3 (variáveis CSS, `clamp()`, `color-mix()`, `backdrop-filter`, `dvh`), JavaScript ES6+ vanilla.
+- **Proibido** sem o dono pedir: React/Vue/Tailwind/Bootstrap, bundlers, TypeScript, jQuery, bibliotecas pesadas.
+- Sem backend. Qualquer dado persistido usa `localStorage`.
+- Deve funcionar abrindo `index.html` direto no navegador.
+
+## 4. Arquitetura do `index.html`
+
+Ordem dos elementos dentro de `<body>`:
+
+1. `<div id="menu-superior"></div>`: vazio. O `script.js` injeta o `<nav>` aqui.
+2. `<button id="btn-inverter-cores">`: alterna tema. Contém `<span class="icon sun">☀️</span>` e `<span class="icon moon">🌙</span>`.
+3. Quatro seções, todas com a classe `.container`:
+
+| ID | Conteúdo |
+|---|---|
+| `#secaoINICIO` | `h1` com o nome, `h2 > span.escreve_apaga` (texto animado), três parágrafos de apresentação |
+| `#secaoSOBRE` | `h2` "SOBRE" e quatro parágrafos |
+| `#secaoPROJETOS` | `h2` "PROJETOS" e um `<ul>` por projeto, cada um com `<a><button>` |
+| `#secaoCONTATOS` | e-mail (`.btn-email`), LinkedIn, GitHub |
+
+4. `<footer class="site-footer">`: "Feito nas noites de insônia com muito café".
+5. `<script src="script.js">` no fim do body.
+
+### Projetos atuais
+
+1. Plataforma de Treinos: `https://otavioggm.github.io/Plataforma-de-Treino/`
+2. Letramento Racial: `https://letramento-racial.vercel.app`
+3. INQUIRA - Aprendizagem: `https://otavioggm.github.io/INQUIRA/`
+
+### Contatos
+
+- E-mail: otaviogasparetto@gmail.com
+- LinkedIn: linkedin.com/in/otavioggm
+- GitHub: github.com/OtavioGGM
+
+### Como adicionar um projeto
+
+Copie o bloco abaixo dentro de `#secaoPROJETOS`, depois do último `<ul>`:
+
+```html
+<ul>
+  <a href="URL_DO_PROJETO">
+    <button>Projeto N - Nome</button></a>
+</ul>
+```
+
+## 5. Arquitetura do `style.css`
+
+O CSS tem **duas camadas de variáveis** (isso é a regra mais importante do arquivo):
+
+1. **Cores brutas (`--cor-*`)**: valores fixos, independentes de tema. **Nunca usar direto em componentes.** Só servem para compor a camada 2.
+2. **Tokens semânticos (`--bg-*`, `--cor-texto`, `--cor-destaque-*`, `--border-*`, `--sombra`, `--transicao-*`)**: representam o **papel** (fundo, texto, borda, hover). Componentes usam só estes. São esses que mudam em `[data-theme="light"]`.
+
+### Paleta base
+
+| Variável | Valor | Nome |
+|---|---|---|
+| `--cor-roxo-light` | `#d078ff` | roxo claro |
+| `--cor-roxo-dark` | `#5900b8` | roxo escuro |
+| `--cor-rosa-light` | `#e035e0` | rosa claro |
+| `--cor-rosa-dark` | `#c60fab` | rosa escuro |
+| `--cor-branco` | `#F0F0ED` | off-white |
+| `--cor-cinza` | `#232323` | cinza quase preto |
+
+### Tokens por tema
+
+| Token | Escuro (`:root`) | Claro (`[data-theme="light"]`) |
+|---|---|---|
+| `--bg-body` | cinza | branco |
+| `--bg-image` | `isaacWallpaper.png` | `isaacLlightWallpaper.png` |
+| `--bg-btn` | `#2323236c` | `#dfdede6c` |
+| `--cor-texto` | branco | cinza |
+| `--cor-destaque-1` (bordas de nav/container) | roxo-dark | rosa-dark |
+| `--cor-destaque-2` (links, rodapé, borda de imagem) | roxo-light | rosa-light |
+| `--cor-destaque-3` (h2, cursor da digitação) | rosa-light | roxo-dark |
+| `--border-btn` | rosa-dark | roxo-light |
+| `--bg-hover` | `#434142` | branco |
+| `--border-hover` / `--texto-hover` | rosa-light | roxo-dark |
+| `--sombra` | opacidade 0.4 | opacidade 0.6 |
+
+Tokens sem variação de tema: `--nav-height: 4rem`, `--transicao-base: 0.3s ease`, `--transicao-slow: 0.5s ease`.
+
+### Convenções do CSS
+
+- Unidades em `rem`/`em`/`vw`/`dvh`. Evitar `px` (exceto media query, já em `em`).
+- Fonte base do `html`: `clamp(100%, 0.9rem + 0.5vw, 118%)`.
+- Fonte: `'Gill Sans MT', 'Trebuchet MS', sans-serif`, aplicada em `*`.
+- Reset global: `* { margin: 0; padding: 0; box-sizing: border-box; }`.
+- Fundo do `body` repete e anda (`@keyframes drift`, 60s linear infinite).
+- `.container`: card centralizado, `max-width: 80%`, borda `0.1875rem` em `--cor-destaque-1`, sobe `0.3125rem` no hover.
+- `nav`: `position: fixed`, topo, altura `--nav-height`; desce `0.3125rem` no hover. Links reservam borda transparente para evitar "pulo" no hover.
+- `.escreve_apaga`: borda direita simula cursor piscando (`@keyframes piscar`).
+- Breakpoint único: `@media (max-width: 37.5em)` reduz o padding do `.container`.
+- Comentários explicam o "porquê". **Não apagar nem encurtar comentários existentes.**
+
+## 6. Arquitetura do `script.js`
+
+Três blocos independentes:
+
+### 6.1 Menu superior
+- No `DOMContentLoaded`, injeta em `#menu-superior` um `<nav>` com: `.logo` ("GGM"), `.menu-links` (Início, Sobre, Projetos, Contato) e `button#menuToggle.menu-toggle` (seta `▾`).
+- Projetos e Contato têm a classe `.menu-extra` (previstos para ficarem escondidos em telas pequenas até o toggle abrir).
+- Toggle alterna a classe `menu-aberto` no `nav` e atualiza `aria-expanded`.
+- Clique em link: `preventDefault`, `scrollIntoView({ behavior: 'smooth', block: 'center' })`, fecha o menu.
+
+### 6.2 Troca de tema
+- Botão `#btn-inverter-cores` alterna `data-theme` (`light` / `dark`) em `document.documentElement`.
+- Salva em `localStorage` na chave **`tema`**.
+- No carregamento, restaura o valor salvo. Sem valor salvo, fica no tema escuro (sem atributo).
+
+### 6.3 Efeito de digitação (`.escreve_apaga`)
+- Lista `palavrasOriginais`: Artista 2D, Indie Game Dev, Designer Gráfico, Músico, Desenvolvedor Web, Pianista.
+- `embaralhar(array, ultimaPalavra)`: Fisher-Yates; garante que o novo ciclo não comece com a última palavra exibida.
+- `digitar()`: loop com `setTimeout`. Velocidades: digitar 100ms, apagar 50ms, pausa com palavra completa 1500ms, pausa após apagar 500ms.
+- Para adicionar/remover palavra: editar só `palavrasOriginais`.
+
+## 7. Convenções de código
+
+- Nomes de IDs e classes em **português**. IDs de seção em `camelCase` com sufixo em MAIÚSCULAS (`secaoINICIO`); classes em `snake_case` ou `kebab-case` (`escreve_apaga`, `btn-email`, `site-footer`). Seguir o que já existe.
+- Variáveis e funções JS em português (`palavras`, `embaralhar`, `digitar`).
+- Aspas simples em JS, duplas em HTML.
+- Indentação de 2 espaços.
+- Mensagens de commit e comentários em português.
+- Mudança pequena: devolver só o trecho alterado com 1-2 linhas de contexto, não o arquivo inteiro.
+
+## 8. Regras para qualquer IA que mexer no projeto
+
+1. **Tema:** cor nova em componente passa por token semântico. Se o token muda entre temas, definir valor em `:root` **e** em `[data-theme="light"]`. Não usar `--cor-*` bruta nem hex solto em componente.
+2. **Acessibilidade:** manter `aria-label` nos botões de ícone, `aria-expanded` no toggle, contraste legível nos dois temas, `alt` em imagens.
+3. **Responsividade:** testar largura de 320px até desktop. Preferir `rem`, `clamp()`, `%`, flex/grid.
+4. **Não quebrar o menu:** o `<nav>` é gerado por JS. Mudou o HTML do menu? Editar a string `MenuSuperior` em `script.js`, não o `index.html`.
+5. **Âncoras:** IDs de seção (`secaoINICIO`, `secaoSOBRE`, `secaoPROJETOS`, `secaoCONTATOS`) são usados pelo menu. Renomear exige atualizar `index.html` e `script.js`.
+6. **Persistência:** a chave `localStorage` do tema é `tema`. Não mudar sem migrar.
+7. **Sem dependências novas** sem o dono aprovar.
+8. **Não remover** comentários existentes nem o tom informal deles.
+9. **Mudanças mínimas:** não refatorar o que não foi pedido.
+10. **Perguntar** quando o pedido for ambíguo, em vez de reescrever o arquivo.
+
+## 9. Pendências e bugs conhecidos
+
+Itens vistos na revisão do código. Confirmar no projeto real antes de corrigir.
+
+- [ ] **`--icone-tema` inválido:** nos dois temas o valor é `<i class="ri-moon-fill"></i>` (HTML dentro de variável CSS, sem `;` no fim). Variável não é usada em nenhum lugar. Remover ou trocar por solução real. Remix Icon também não está importado.
+- [ ] **Botão de tema sem estilo:** `#btn-inverter-cores`, `.icon`, `.sun`, `.moon` não têm regra no CSS. Falta posicionamento e lógica para mostrar só um ícone por tema.
+- [ ] **Menu mobile sem estilo:** `.menu-toggle`, `.menu-extra`, `nav.menu-aberto` e `.seta` não têm CSS. O toggle existe no JS mas não esconde/mostra nada.
+- [ ] **Caminho de imagem inconsistente:** `imagens/PNG/` (CSS) vs `imagens/PNGs/` (HTML comentado).
+- [ ] **Falta `<meta name="viewport" content="width=device-width, initial-scale=1">`** no `<head>`. Sem ela, o site não fica responsivo em celular.
+- [ ] **Regra órfã:** `.algum-card` no CSS não é usada em lugar nenhum.
+- [ ] **`.container` herda `max-width: 80%` e `width: calc(100% - 9.375rem)`:** em telas muito estreitas pode ficar apertado. Revisar.
+- [ ] **Flash de tema:** o tema salvo é restaurado no fim do `script.js`. Pode piscar o tema escuro antes de aplicar o claro. Solução: aplicar o tema num `<script>` inline no `<head>`.
+- [ ] **`img` global:** a regra `img { width: 8.125rem; ... }` afeta toda imagem. Usar classe se entrarem outras imagens.
+- [ ] **`prefers-reduced-motion`:** animações (`drift`, `piscar`, hover) não respeitam essa preferência.
+- [ ] **SEO/compartilhamento:** faltam `<meta name="description">`, Open Graph, favicon.
+
+## 10. Como rodar
+
+```bash
+# opção 1: abrir index.html no navegador
+# opção 2: servidor local
+npx serve .
+# ou
+python -m http.server 8000
+```
+
+Sem build. Salvou, recarregou.
+
+## 11. Como pedir ajuda a uma IA
+
+Cole este README e diga só o que mudar. Exemplos:
+
+- "Adicione o Projeto 4 chamado X com link Y."
+- "Corrija o e-mail e o viewport da lista de pendências."
+- "Crie o CSS do menu mobile (`.menu-toggle`, `.menu-extra`, `.menu-aberto`) usando os tokens do tema."
+- "Faça o botão de tema mostrar só ☀️ no escuro e 🌙 no claro."
+
+Se a IA precisar do código de um arquivo, ela deve pedir **só aquele arquivo**.

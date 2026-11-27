@@ -58,47 +58,78 @@ botao.addEventListener('click', () => {
   localStorage.setItem('tema', novo);
 });
 
-// restaura o tema que o djabo colocou assim q carregar
+// restaura o tema que colocou assim q carregar
 const temaSalvo = localStorage.getItem('tema');
 if (temaSalvo) document.documentElement.setAttribute('data-theme', temaSalvo);
 
 
-//Escreve Apaga
-const elemento = document.querySelector('.escreve_apaga');
-const palavras = ["Programador", "Artista 2D" , "Indie Game Dev" , "Designer Gráfico" , "Músico Pianista"];
+// Escreve Apaga
+const elemento = document.querySelector(".escreve_apaga");
+const palavrasOriginais = [
+  "Artista 2D",
+  "Indie Game Dev",
+  "Designer Gráfico",
+  "Músico",
+  "Desenvolvedor Web",
+  "Pianista"
+];
+
+let palavras = [];
 let palavraIndex = 0;
 let charIndex = 0;
 let estaApagando = false;
 let velocidade = 100;
 
-function digitar() {
-    const palavraAtual = palavras[palavraIndex];
-    
-    if (estaApagando) {
-        // Remove uma letra por vez
-        elemento.textContent = palavraAtual.substring(0, charIndex - 1);
-        charIndex--;
-        velocidade = 50; // Velocidade mais rápida para o apagador
-    } else {
-        // Adiciona uma letra por vez
-        elemento.textContent = palavraAtual.substring(0, charIndex + 1);
-        charIndex++;
-        velocidade = 100; // Velocidade padrão de digitação
-    }
+function embaralhar(array, ultimaPalavra = null) {
+  const copia = [...array];
 
-    // Se terminou de escrever toda a palavra corrente
-    if (!estaApagando && charIndex === palavraAtual.length) {
-        estaApagando = true;
-        velocidade = 1500; // Tempo parado na palavra inteira antes de apagar
-    } 
-    // Se terminou de apagar toda a palavra corrente
-    else if (estaApagando && charIndex === 0) {
-        estaApagando = false;
-        palavraIndex = (palavraIndex + 1) % palavras.length; // Alterna para o próximo índice do vetor
-        velocidade = 500; // Tempo de espera com a tela limpa antes de escrever a próxima
-    }
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
 
-    setTimeout(digitar, velocidade);
+  // Garante que a primeira palavra do novo ciclo seja diferente da última exibida
+  if (ultimaPalavra && copia.length > 1 && copia[0] === ultimaPalavra) {
+    const trocaIndex = Math.floor(Math.random() * (copia.length - 1)) + 1;
+    [copia[0], copia[trocaIndex]] = [copia[trocaIndex], copia[0]];
+  }
+
+  return copia;
 }
-// Inicializa a função recursiva de digitação
+
+palavras = embaralhar(palavrasOriginais);
+
+function digitar() {
+  const palavraAtual = palavras[palavraIndex];
+
+  if (estaApagando) {
+    elemento.textContent = palavraAtual.substring(0, charIndex - 1);
+    charIndex--;
+    velocidade = 50;
+  } else {
+    elemento.textContent = palavraAtual.substring(0, charIndex + 1);
+    charIndex++;
+    velocidade = 100;
+  }
+
+  if (!estaApagando && charIndex === palavraAtual.length) {
+    estaApagando = true;
+    velocidade = 1500;
+  } else if (estaApagando && charIndex === 0) {
+    estaApagando = false;
+    palavraIndex++;
+
+    // Quando termina todas as palavras, gera uma nova ordem aleatória
+    if (palavraIndex >= palavras.length) {
+      const ultimaExibida = palavras[palavras.length - 1];
+      palavras = embaralhar(palavrasOriginais, ultimaExibida);
+      palavraIndex = 0;
+    }
+
+    velocidade = 500;
+  }
+
+  setTimeout(digitar, velocidade);
+}
+
 digitar();
