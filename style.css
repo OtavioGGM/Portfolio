@@ -338,7 +338,9 @@ button:hover {
 .projeto-acoes {
   display: flex;
   width: 100%;
+  background-color: var(--cor-destaque-1); /* cor da linha divisória */
   border-top: 0.125rem solid var(--cor-destaque-1);
+  overflow: hidden;
 }
 
 .btn-projeto {
@@ -356,8 +358,18 @@ button:hover {
   transition: background-color var(--transicao-base);
 }
 
+/* Botão da esquerda: corta a ponta inferior direita em ângulo */
+.btn-projeto:first-child {
+  padding-right: 1.25rem; /* Compensa o corte para o texto continuar centralizado */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
+}
+
+/* Botão da direita: corta a ponta superior esquerda e encaixa no primeiro */
 .btn-projeto + .btn-projeto {
-  border-left: 0.125rem solid var(--bg-body);
+  margin-left: -1.4rem; /* Encaixa deixando uma fresta de 0.1rem (a linha divisória) */
+  padding-left: 1.25rem;
+  border-left: none;
+  clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .btn-projeto:hover {
@@ -365,9 +377,11 @@ button:hover {
   color: var(--cor-branco);
 }
 
-.btn-projeto svg {
+.btn-projeto svg,
+.btn-projeto i {
   width: 1.1rem;
   height: 1.1rem;
+  font-size: 1.1rem;
   flex-shrink: 0;
 }
 
