@@ -1,86 +1,62 @@
-/* 
-1) COR (--cor-*)
-Cores brutas, fixas, independentes de tema. Nunca usadas direto nos
-componentes — servem apenas para compor a camada semântica abaixo.
-
-2) TOKENS SEMÂNTICOS (--bg-*, --cor-*, --border-*, --sombra, --transicao-*)
-Representam o PAPEL de uso (fundo, texto, borda, estado de hover...).
-e essa camada que muda de valor dentro de [data-theme="light"];
-a cor em si permanece intacta.
-
-Categorias, em ordem: cor → fundo → cor de texto/acento → borda →
-estado de interacao (hover) → sombra → layout → transicao.
- */
-
+/* ==========================================================================
+   1. DESIGN TOKENS
+   ========================================================================== */
 :root {
-  /*Paleta (base) */
+  /* Paleta Base (Primitivos) */
   --cor-roxo-light: #9c4dc7;
   --cor-roxo-dark:  #441478;
   --cor-rosa-light: #c528ab;
   --cor-rosa-dark:  #540a49;
-  --cor-branco:      #F0F0ED;
-  --cor-cinza:   #232323;
+  --cor-branco:     #F0F0ED;
+  --cor-cinza:      #232323;
 
-  /* tema escuro */
+  /* Tema Escuro (Padrão) */
+  --bg-body:        var(--cor-cinza);
+  --bg-image:       url('imagens/PNG/isaacWallpaper.png');
+  --bg-btn:         #2323236c;
+  --bg-hover:       #434142;
 
-  /*fundo / superficies */
-  --bg-body: var(--cor-cinza);
-  --bg-image: url('imagens/PNG/isaacWallpaper.png');
-  --bg-btn: #2323236c; /* fundo do botao em repouso */
+  --cor-texto:      var(--cor-branco);
+  --cor-destaque-1: var(--cor-roxo-dark);
+  --cor-destaque-2: var(--cor-roxo-light);
+  --cor-destaque-3: var(--cor-rosa-light);
 
-  /* Cor de texto / destaque (multiuso, tambem aplicada em bordas, ver comentario) */
-  --cor-texto: var(--cor-branco);
-  --cor-destaque-1: var(--cor-roxo-dark); /* bordas de nav/.container; texto do botao no hover */
-  --cor-destaque-2: var(--cor-roxo-light);  /* borda da imagem; texto de botao, links e rodape */
-  --cor-destaque-3: var(--cor-rosa-light); /* titulo h2; cursor do efeito .escreve_apaga */
+  --border-btn:     var(--cor-rosa-dark);
+  --border-hover:   var(--cor-rosa-light);
+  --texto-hover:    var(--cor-rosa-light);
 
-  /* icone */
-  --icone-tema: <i class="ri-moon-fill"></i>
+  --sombra:         0 0.9375rem 2.5rem rgba(0, 0, 0, 0.4);
+  --nav-height:     4rem;
+  --transicao-base: 0.3s ease;
+  --transicao-slow: 0.5s ease;
+}
 
-  /* borda */
-  --border-btn: var(--cor-rosa-dark); /* borda do botao em repouso */
+[data-theme="light"] {
+  --bg-body:        var(--cor-branco);
+  --bg-image:       url('imagens/PNG/isaacLlightWallpaper.png');
+  --bg-btn:         #dfdede6c;
+  --bg-hover:       var(--cor-branco);
 
-  /* hover */
-  --bg-hover: #434142;
-  --border-hover: var(--cor-rosa-light);
-  --texto-hover: var(--cor-rosa-light);
-
-  /* sombra */
-  --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.4);
-
-  /* Layout */
-  --nav-height: 4rem;
-
-  /* transicao */
-  --transicao-base: 0.3s ease; /* transform: nav, .container, button */
-  --transicao-slow: 0.5s ease; /* cor/borda dos links do nav no hover */
-  }
-
-  [data-theme="light"] {
-  /*fundo / superficies */
-  --bg-body: var(--cor-branco);
-  --bg-image: url('imagens/PNG/isaacLlightWallpaper.png');
-  --bg-btn: #dfdede6c;
-
-  /*texto / destaque */
-  --cor-texto: var(--cor-cinza);
+  --cor-texto:      var(--cor-cinza);
   --cor-destaque-1: var(--cor-rosa-dark);
   --cor-destaque-2: var(--cor-rosa-light);
   --cor-destaque-3: var(--cor-roxo-dark);
 
-  /* icone */
-  --icone-tema: <i class="ri-moon-fill"></i>
+  --border-btn:     var(--cor-roxo-light);
+  --border-hover:   var(--cor-roxo-dark);
+  --texto-hover:    var(--cor-roxo-dark);
 
-  /*Borda*/
-  --border-btn: var(--cor-roxo-light);
+  --sombra:         0 0.9375rem 2.5rem rgba(0, 0, 0, 0.15);
+}
 
-  /*hover */
-  --bg-hover: var(--cor-branco);
-  --border-hover: var(--cor-roxo-dark);
-  --texto-hover: var(--cor-roxo-dark);
-
-  /* Sombra */
-  --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.15);
+/* ==========================================================================
+   2. RESET & BASE
+   ========================================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Gill Sans MT', 'Trebuchet MS', sans-serif;
 }
 
 html {
@@ -88,115 +64,48 @@ html {
   scroll-behavior: smooth;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Gill Sans MT', 'Trebuchet MS', sans-serif;
-}
-
 @keyframes drift {
-  from { background-position: 0 0; }
-  to   { background-position: 25rem 25rem; }
+  to { background-position: 25rem 25rem; }
 }
 
 body {
-  align-items: flex-start; /* alinha ao inicio em vez de centralizar */
-  justify-content: center;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
-  padding-top: calc(var(--nav-height) + 2rem); /* respiro abaixo do nav */
-
-  margin: 0;
-  overflow-y: auto;
+  padding-top: calc(var(--nav-height) + 2rem);
+  overflow-x: hidden;
 
   background-color: var(--bg-body);
-  color: var(--cor-texto);
   background-image: var(--bg-image);
-
   background-repeat: repeat;
-  background-size: clamp(16rem, 40vw, 21.875rem); /* min/max em rem, escala em vw */
+  background-size: clamp(16rem, 40vw, 21.875rem);
+  color: var(--cor-texto);
   animation: drift 60s linear infinite;
 }
 
-.algum-card {
-  box-shadow: var(--sombra);
+ul { list-style: none; }
+
+a {
+  text-decoration: none;
+  color: var(--cor-destaque-2);
 }
 
-nav {
-  background-color: var(--bg-body);
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--nav-height);
-  z-index: 100;
-
-  box-shadow: var(--sombra);
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  border-radius: 1rem;
-  border: 0.1875rem solid var(--cor-destaque-1);
-  transition: transform var(--transicao-base);
-}
-  nav .logo {
-    color: var(--cor-texto);
-    padding: 0.875rem 1rem;
-    font-weight: bold;
-  }
-      nav .menu-links {
-      display: flex;
-    }
-      nav a {
-        color: var(--cor-texto);
-        text-decoration: none;
-        padding: 0.875rem 1.875rem;
-        border: 0.1875rem solid transparent; /* reserva o mesmo espaco do hover, evita "pulo" de layout */
-        transition: background-color var(--transicao-slow), border-color var(--transicao-slow);
-      }
-        nav:hover {
-          transform: translateY(0.3125rem);
-        }
-          nav a:hover {
-            background-color: var(--bg-hover);
-            border-color: var(--border-hover);
-          }
-
-.container {
-  margin: 2rem auto; /*centraliza e espaca um conteiner do outro*/
-  display: flex;         /* Ativa o flexbox interno */
-  flex-direction: column; /* empilha os itens */
-  align-items: center;    /* Centraliza as divs e textos internamente */
-
-  background-color: var(--bg-body);
-  backdrop-filter: blur(0.625rem);
-  padding: 2.5rem;
-  border-radius: 1rem;
-  border: 0.1875rem solid var(--cor-destaque-1);
-  width: calc(100% - 9.375rem);
-  max-width: 80%;
-  text-align: center;
-  box-shadow: var(--sombra);
-  transition: transform var(--transicao-base);
-}
-  .container:hover {
-    transform: translateY(-0.3125rem);
-  }
-
-img {
-  width: 8.125rem;
-  border-radius: 30%; /* proporcao, mantem % */
-  border: 0.1875rem solid var(--cor-destaque-2);
-  margin-bottom: 0.9375rem;
-}
-
+/* ==========================================================================
+   3. TIPOGRAFIA & EFEITOS
+   ========================================================================== */
 h1 {
-  color: var(--cor-texto);
   margin-bottom: 0.625rem;
   font-size: 2.5rem;
   font-weight: 900;
+}
+
+h2 {
+  margin-bottom: 0.625rem;
+  color: var(--cor-destaque-3);
+  font-size: 2rem;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 p {
@@ -204,193 +113,241 @@ p {
   font-size: 1.25rem;
 }
 
-h2 {
-  margin: 0 0rem 0.625rem;
-  color: var(--cor-destaque-3);
-  font-size: 2rem;
-  font-weight: 400;
-
-  white-space: nowrap;
-  overflow: hidden;
-}
-
 .escreve_apaga {
   border-right: 0.125rem solid var(--cor-destaque-3);
   padding-right: 0.2rem;
   animation: piscar 0.75s step-end infinite;
 }
-  @keyframes piscar {
-    from, to { border-color: transparent }
-    50% { border-color: var(--cor-destaque-3); }
-  }
 
-ul {
-  list-style: none;
+@keyframes piscar {
+  50% { border-color: transparent; }
 }
 
-a {
-  text-decoration: none;
-  color: var(--cor-destaque-2);
+/* ==========================================================================
+   4. NAVEGAÇÃO & CONTAINERS
+   ========================================================================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: var(--nav-height);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: var(--bg-body);
+  border: 0.1875rem solid var(--cor-destaque-1);
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao-base);
+}
+
+nav:hover {
+  transform: translateY(0.3125rem);
+}
+
+nav .logo {
+  padding: 0.875rem 1rem;
+  font-weight: bold;
+}
+
+nav .menu-links {
+  display: flex;
+}
+
+nav a {
+  color: var(--cor-texto);
+  padding: 0.875rem 1.875rem;
+  border: 0.1875rem solid transparent;
+  transition: background-color var(--transicao-slow), border-color var(--transicao-slow);
+}
+
+nav a:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.container {
+  width: min(80%, calc(100% - 2rem));
+  margin: 2rem auto;
+  padding: 2.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  background-color: var(--bg-body);
+  backdrop-filter: blur(0.625rem);
+  border: 0.1875rem solid var(--cor-destaque-1);
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao-base);
+}
+
+.container:hover {
+  transform: translateY(-0.3125rem);
+}
+
+/* Evita que a regra afete imagens de outros componentes */
+.container > img {
+  width: 8.125rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 30%;
+  border: 0.1875rem solid var(--cor-destaque-2);
+  margin-bottom: 0.9375rem;
 }
 
 button {
-  background-color: var(--bg-btn);
-  border-radius: 0.5rem;
-  border: 0.125rem solid var(--border-btn);
-
-  color: var(--cor-roxo-light);
-
   margin: 0.625rem 0;
   padding: 0.75rem;
-
   cursor: pointer;
 
-  box-shadow: var(--sombra);
-  transition: background-color var(--transicao-base), border-color var(--transicao-base),
-  color var(--transicao-base), transform var(--transicao-base);
-}
-  button:hover {
-    background-color: var(--bg-hover);
-    border-color: var(--border-hover);
-    color: var(--texto-hover);
-    transform: scale(1.05);
-  }
-
-@media (max-width: 37.5em) { /* 600px em 'em', respeita zoom do navegador */
-  .container {
-    padding: 1.5625rem;
-  }
-}
-
-.site-footer {
-  text-align: center;
+  background-color: var(--bg-btn);
   color: var(--cor-destaque-2);
-
-  border-top: 0.0625rem solid var(--cor-destaque-2);
-
-  /* Forca o footer a ocupar 100% da largura da tela */
-  width: 100%;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-
-  /* Estilizacao discreta */
-  background-color: color-mix(in srgb, var(--bg-body) 80%, transparent);
-  padding: 1.5rem 0;
-  margin-top: auto; /* empurra o footer pro fim se usar flexbox no body */
+  border: 0.125rem solid var(--border-btn);
+  border-radius: 0.5rem;
+  box-shadow: var(--sombra);
+  transition: all var(--transicao-base);
 }
 
+button:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+  color: var(--texto-hover);
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   5. GRID E CARDS DE PROJETO
+   ========================================================================== */
 .projetos-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-    width: 100%;
-    margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 1.5rem;
 }
 
 .projeto-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 1.25rem;
-    border: 0.125rem solid var(--cor-destaque-1);
-    border-radius: 1rem;
-    background-color: var(--bg-btn);
-    box-shadow: var(--sombra);
-    transition: transform var(--transicao-base), border-color var(--transicao-base);
-    overflow: hidden; /* evita que a imagem ultrapasse o card ao aplicar o hover */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background-color: var(--bg-btn);
+  border: 0.125rem solid var(--cor-destaque-1);
+  border-radius: 1rem;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao-base), border-color var(--transicao-base);
 }
-  .projeto-card:hover {
-      transform: translateY(-0.4rem);
-      border-color: var(--border-hover);
-  }
-    .projeto-card img {
-        width: calc(100% + 2.5rem);
-        max-width: none;
-        object-fit: cover;
-        margin: -1.25rem -1.25rem 1rem;
-        border: none;
-        border-radius: 0.8rem 0.8rem 0 0;
-    }
-      .projeto-card h3 {
-          color: var(--cor-destaque-2);
-          margin-bottom: 0.5rem;
-          font-size: 1.3rem;
-      }
-        .projeto-card p { /* Descrição */
-            font-size: 1rem;
-            margin: 0 0 1rem;
-            flex-grow: 1;
-        }
-          .projeto-card a {
-              color: var(--cor-destaque-2);
-              font-weight: bold;
-              padding: 0.5rem;
-              transition: color var(--transicao-base);
-          }
-            .projeto-card a:hover {
-                color: var(--cor-destaque-3);
-            }
+
+.projeto-card:hover {
+  transform: translateY(-0.4rem);
+  border-color: var(--border-hover);
+}
+
+.projeto-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* Dica: envolva h3, p e .projeto-tags em uma <div class="projeto-conteudo"> */
+.projeto-conteudo {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.25rem;
+}
+
+.projeto-card h3 {
+  color: var(--cor-destaque-2);
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.projeto-card p {
+  font-size: 1rem;
+  margin: 0 0 1rem;
+  flex-grow: 1;
+}
 
 .projeto-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: auto;
 }
-  .projeto-tags span {
-      font-size: 0.8rem;
-      padding: 0.3rem 0.7rem;
 
-      color: var(--cor-destaque-2);
-      background-color: var(--bg-btn);
-
-      border: 2px solid var(--cor-destaque-1);
-      border-radius: 0.6rem;
-  }
+.projeto-tags span {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.7rem;
+  color: var(--cor-destaque-2);
+  background-color: var(--bg-btn);
+  border: 0.125rem solid var(--cor-destaque-1);
+  border-radius: 0.6rem;
+}
 
 .projeto-acoes {
-    display: flex;
-    width: calc(100% + 2.5rem);
-    margin-top: auto;
-    margin-bottom: -1.25rem;
-    gap: 0;
-    border-top: 0.125rem solid var(--cor-destaque-1);
+  display: flex;
+  width: 100%;
+  border-top: 0.125rem solid var(--cor-destaque-1);
 }
 
 .btn-projeto {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.85rem 0.5rem;
 
-    padding: 0.85rem 0.5rem;
-
-    background-color: var(--cor-destaque-1);
-    color: var(--cor-branco);
-
-    font-size: 0.9rem;
-    font-weight: bold;
-
-    transition: background-color var(--transicao-base);
+  background-color: var(--cor-destaque-1);
+  color: var(--cor-branco);
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background-color var(--transicao-base);
 }
-  .btn-projeto + .btn-projeto {
-      border-left: 0.125rem solid var(--bg-body);
-  }
-    .btn-projeto:hover {
-        background-color: var(--cor-rosa-light);
-        color: var(--cor-branco);
-    }
-      .btn-projeto i {
-          font-size: 1.1rem;
-      }
+
+.btn-projeto + .btn-projeto {
+  border-left: 0.125rem solid var(--bg-body);
+}
+
+.btn-projeto:hover {
+  background-color: var(--border-hover);
+  color: var(--cor-branco);
+}
+
+.btn-projeto i {
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   6. FOOTER & RESPONSIVIDADE
+   ========================================================================== */
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 1.5rem 0;
+  text-align: center;
+
+  color: var(--cor-destaque-2);
+  border-top: 0.0625rem solid var(--cor-destaque-2);
+  background-color: color-mix(in srgb, var(--bg-body) 80%, transparent);
+}
 
 @media (max-width: 37.5em) {
-    .projetos-grid {
-        grid-template-columns: 1fr;
-    }
+  .container {
+    padding: 1.5625rem;
+  }
+
+  .projetos-grid {
+    grid-template-columns: 1fr;
+  }
 }

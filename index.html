@@ -2,135 +2,157 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <title>Portfólio Otávio Gasparetto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio | Otávio Gasparetto</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!--Menu superior-->
-<div id="menu-superior"></div>
 
-<!-- botao que muda as coisa pra ficar escuro e claro - quem que usa modo claro? xd -->
-<button id="btn-inverter-cores" aria-label="Alternar tema">
+  <header id="menu-superior"></header>
+
+  <button id="btn-inverter-cores" aria-label="Alternar tema">
     <span class="icon sun">☀️</span>
     <span class="icon moon">🌙</span>
-</button>
+  </button>
 
-<div class="container" id="secaoINICIO">
-  <h1>Otávio Gasparetto</h1>
-  
-  <h2><span class="escreve_apaga"></span></h2>
+  <main>
+    <section class="container" id="secaoINICIO">
+      <h1>Otávio Gasparetto</h1>
+      <h2><span class="escreve_apaga"></span></h2>
 
-  <p>São Paulo, Brasil</p>
-  <p>Técnico em Desenvolvimento de Sistemas</p>
-  <p>Criando jogos, arte 2D e experiências na web</p>
-</div>
+      <p>São Paulo, Brasil</p>
+      <p>Técnico em Desenvolvimento de Sistemas</p>
+      <p>Criando jogos, arte 2D e experiências na web</p>
+    </section>
 
-  <div class="container" id="secaoSOBRE">
-<h2>SOBRE</h2>
-  <p>Meu nome é <strong>Otávio Gasparetto</strong>, também conhecido como <strong>OtavioGGM</strong>.</p>
-  <p>Sou desenvolvedor web, indie game dev e ilustrador 2D, com formação técnica em Desenvolvimento de Sistemas.</p>
-  <p>Fora das telas, sou desenhista e designer gráfico autodidata, músico multi-instrumentista e adoro milk-shake de morango.</p>
-  <p>Mais do que "fazer joguinhos", meu sonho enquanto dev é criar experiências que, através da história, música e arte, emocionem e gerem reflexão.</p>
+    <section class="container" id="secaoSOBRE">
+      <h2>SOBRE</h2>
+      <p>Meu nome é <strong>Otávio Gasparetto</strong>, também conhecido como <strong>OtavioGGM</strong>.</p>
+      <p>Sou desenvolvedor web, indie game dev e ilustrador 2D, com formação técnica em Desenvolvimento de Sistemas.</p>
+      <p>Fora das telas, sou desenhista e designer gráfico autodidata, músico multi-instrumentista e adoro milk-shake de morango.</p>
+      <p>Mais do que "fazer joguinhos", meu sonho enquanto dev é criar experiências que, através da história, música e arte, emocionem e gerem reflexão.</p>
+    </section>
 
-  </div>
+    <section class="container" id="secaoPROJETOS">
+      <h2>PROJETOS</h2>
+      <div class="projetos-grid">
 
-<div class="container" id="secaoPROJETOS">
-    <h2>PROJETOS</h2>
-    <div class="projetos-grid">
-
+        <!-- CARD 1: GBChess -->
         <article class="projeto-card">
-            <img src="imagens\gbchess.png" alt="GBChess">
-            <p>Jogo de xadrez estilo Game Boy feito em 3h.</p>
+          <img src="imagens/gbchess.png" alt="Tela do jogo GBChess">
+          <div class="projeto-conteudo">
+            <h3>GBChess</h3>
+            <p>Jogo de xadrez estilo Game Boy criado como desafio em 3 sessões de 1h.</p>
             <div class="projeto-tags">
-                <span>GameMaker</span>
-                <span>GML</span>
-                <span>HTML5</span>
+              <span>GameMaker</span>
+              <span>GML</span>
+              <span>HTML5</span>
             </div>
-            <div class="projeto-acoes">
-                <a href="https://otavioggm.github.io/GBChess/"
-                  target="_blank" rel="noopener noreferrer"
-                  class="btn-projeto">
-                    <i class="ri-external-link-line"></i>
-                    Ver Demo
-                </a>
-
-                <a href="https://github.com/otavioggm/GBChess"
-                  target="_blank" rel="noopener noreferrer"
-                  class="btn-projeto">
-                    <i class="ri-github-fill"></i>
-                    Código
-                </a>
-            </div>
-        </article>
-
-        <article class="projeto-card">
-            <img src="imagens/PNG/PlataformaTreino.png" alt="Plataforma de Treinos">
-            <p>Web app responsivo para acompanhamento de treinos e dieta.</p>
-            <div class="projeto-tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-            </div>
-            <a href="https://otavioggm.github.io/Plataforma-de-Treino/" target="_blank" rel="noopener noreferrer">
-                Acessar projeto →
+          </div>
+          <div class="projeto-acoes">
+            <a href="https://otavioggm.github.io/GBChess/" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-external-link-line"></i> Ver Demo
             </a>
+            <a href="https://github.com/OtavioGGM/GBChess" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-github-fill"></i> Código
+            </a>
+          </div>
         </article>
 
+        <!-- CARD 2: Plataforma de Treinos -->
         <article class="projeto-card">
-            <img src="imagens/PNG/LetramentoRacial.png" alt="Letramento Racial">
+          <img src="imagens/PNG/PlataformaTreino.png" alt="Interface da Plataforma de Treinos">
+          <div class="projeto-conteudo">
+            <h3>Treino Gostoso™</h3>
+            <p>Web app responsivo para acompanhamento de treinos, dieta e temporizador.</p>
+            <div class="projeto-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+          <div class="projeto-acoes">
+            <a href="https://otavioggm.github.io/Plataforma-de-Treino/" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-external-link-line"></i> Ver Demo
+            </a>
+            <a href="https://github.com/OtavioGGM/Plataforma-de-Treino" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-github-fill"></i> Código
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 3: Letramento Racial -->
+        <article class="projeto-card">
+          <img src="imagens/PNG/LetramentoRacial.png" alt="Site Letramento Racial na Escola">
+          <div class="projeto-conteudo">
+            <h3>Letramento Racial na Escola</h3>
             <p>Site institucional desenvolvido em parceria com a E.E. Profª Carolina Cintra da Silveira.</p>
             <div class="projeto-tags">
-                <span>Astro</span>
-                <span>Vercel</span>
-                <span>JSON</span>
+              <span>Astro</span>
+              <span>Vercel</span>
+              <span>JSON</span>
             </div>
-            <a href="https://letramento-racial.vercel.app" target="_blank" rel="noopener noreferrer">
-                Acessar projeto →
+          </div>
+          <div class="projeto-acoes">
+            <a href="https://letramento-racial.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-external-link-line"></i> Ver Demo
             </a>
+            <a href="https://github.com/OtavioGGM/Letramento-Racial" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-github-fill"></i> Código
+            </a>
+          </div>
         </article>
 
+        <!-- CARD 4: INQUIRA -->
         <article class="projeto-card">
-            <img src="imagens/PNG/INQUIRA.png" alt="INQUIRA">
+          <img src="imagens/PNG/INQUIRA.png" alt="Protótipo da plataforma INQUIRA">
+          <div class="projeto-conteudo">
+            <h3>INQUIRA</h3>
             <p>Protótipo interativo de plataforma educacional defendido como TCC.</p>
             <div class="projeto-tags">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
             </div>
-            <a href="https://otavioggm.github.io/INQUIRA/" target="_blank" rel="noopener noreferrer">
-                Acessar projeto →
+          </div>
+          <div class="projeto-acoes">
+            <a href="https://otavioggm.github.io/INQUIRA/" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-external-link-line"></i> Ver Demo
             </a>
+            <a href="https://github.com/OtavioGGM/INQUIRA" target="_blank" rel="noopener noreferrer" class="btn-projeto">
+              <i class="ri-github-fill"></i> Código
+            </a>
+          </div>
         </article>
 
-    </div>
-</div>
-    
-  <div class="container" id="secaoCONTATOS">
-    <h2>CONTATOS</h2>
-    <p>E-mail:
-        <a href="https://mail.google.com/mail/?view=cm&to=otaviogasparetto@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-email">
-            otaviogasparetto@gmail.com
+      </div>
+    </section>
+
+    <section class="container" id="secaoCONTATOS">
+      <h2>CONTATOS</h2>
+      <p>E-mail:
+        <a href="https://mail.google.com/mail/?view=cm&to=otaviogasparetto@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-email">
+          otaviogasparetto@gmail.com
         </a>
-    </p>
-    <p>LinkedIn:
-    <a href="https://www.linkedin.com/in/otavioggm/">
-        linkedin.com/in/otavioggm</a></p>
-    <p>Github:
-    <a href="https://github.com/OtavioGGM">
-        github.com/OtavioGGM</a></p>
-    </div>
-    
+      </p>
+      <p>LinkedIn:
+        <a href="https://www.linkedin.com/in/otavioggm/" target="_blank" rel="noopener noreferrer">
+          linkedin.com/in/otavioggm
+        </a>
+      </p>
+      <p>GitHub:
+        <a href="https://github.com/OtavioGGM" target="_blank" rel="noopener noreferrer">
+          github.com/OtavioGGM
+        </a>
+      </p>
+    </section>
+  </main>
 
   <footer class="site-footer">
-    Feito em madrugadas com muita cafeína e amor por <strong>OtavioGGM</strong> &#10025; 2026
+    Feito em madrugadas com muita cafeína e amor por <strong>OtavioGGM</strong> ✩ 2026
   </footer>
 
-
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
