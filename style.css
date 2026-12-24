@@ -14,10 +14,10 @@ estado de interacao (hover) → sombra → layout → transicao.
 
 :root {
   /*Paleta (base) */
-  --cor-roxo-light: #d078ff;
-  --cor-roxo-dark:  #5900b8;
-  --cor-rosa-light: #e035e0;
-  --cor-rosa-dark:  #c60fab;
+  --cor-roxo-light: #9c4dc7;
+  --cor-roxo-dark:  #441478;
+  --cor-rosa-light: #c528ab;
+  --cor-rosa-dark:  #540a49;
   --cor-branco:      #F0F0ED;
   --cor-cinza:   #232323;
 
@@ -80,7 +80,7 @@ estado de interacao (hover) → sombra → layout → transicao.
   --texto-hover: var(--cor-roxo-dark);
 
   /* Sombra */
-  --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.6);
+  --sombra: 0 0.9375rem 2.5rem rgba(0, 0, 0, 0.15);
 }
 
 html {
@@ -280,4 +280,117 @@ button {
   background-color: color-mix(in srgb, var(--bg-body) 80%, transparent);
   padding: 1.5rem 0;
   margin-top: auto; /* empurra o footer pro fim se usar flexbox no body */
+}
+
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.projeto-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem;
+    border: 0.125rem solid var(--cor-destaque-1);
+    border-radius: 1rem;
+    background-color: var(--bg-btn);
+    box-shadow: var(--sombra);
+    transition: transform var(--transicao-base), border-color var(--transicao-base);
+    overflow: hidden; /* evita que a imagem ultrapasse o card ao aplicar o hover */
+}
+  .projeto-card:hover {
+      transform: translateY(-0.4rem);
+      border-color: var(--border-hover);
+  }
+    .projeto-card img {
+        width: calc(100% + 2.5rem);
+        max-width: none;
+        object-fit: cover;
+        margin: -1.25rem -1.25rem 1rem;
+        border: none;
+        border-radius: 0.8rem 0.8rem 0 0;
+    }
+      .projeto-card h3 {
+          color: var(--cor-destaque-2);
+          margin-bottom: 0.5rem;
+          font-size: 1.3rem;
+      }
+        .projeto-card p { /* Descrição */
+            font-size: 1rem;
+            margin: 0 0 1rem;
+            flex-grow: 1;
+        }
+          .projeto-card a {
+              color: var(--cor-destaque-2);
+              font-weight: bold;
+              padding: 0.5rem;
+              transition: color var(--transicao-base);
+          }
+            .projeto-card a:hover {
+                color: var(--cor-destaque-3);
+            }
+
+.projeto-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+  .projeto-tags span {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+
+      color: var(--cor-destaque-2);
+      background-color: var(--bg-btn);
+
+      border: 2px solid var(--cor-destaque-1);
+      border-radius: 0.6rem;
+  }
+
+.projeto-acoes {
+    display: flex;
+    width: calc(100% + 2.5rem);
+    margin-top: auto;
+    margin-bottom: -1.25rem;
+    gap: 0;
+    border-top: 0.125rem solid var(--cor-destaque-1);
+}
+
+.btn-projeto {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    padding: 0.85rem 0.5rem;
+
+    background-color: var(--cor-destaque-1);
+    color: var(--cor-branco);
+
+    font-size: 0.9rem;
+    font-weight: bold;
+
+    transition: background-color var(--transicao-base);
+}
+  .btn-projeto + .btn-projeto {
+      border-left: 0.125rem solid var(--bg-body);
+  }
+    .btn-projeto:hover {
+        background-color: var(--cor-rosa-light);
+        color: var(--cor-branco);
+    }
+      .btn-projeto i {
+          font-size: 1.1rem;
+      }
+
+@media (max-width: 37.5em) {
+    .projetos-grid {
+        grid-template-columns: 1fr;
+    }
 }

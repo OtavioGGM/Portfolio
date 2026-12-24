@@ -8,7 +8,7 @@ Site de portfólio pessoal, estático, de uma página só. HTML + CSS + JavaScri
 
 ## 1. Visão geral
 
-- **Dono:** Otávio Gasparetto, estudante de Análise e Desenvolvimento de Sistemas.
+- **Dono:** Otávio Gasparetto, ex estudante de Análise e Desenvolvimento de Sistemas.
 - **Idioma do site e dos comentários:** português do Brasil (`lang="pt-br"`).
 - **Objetivo:** apresentar quem é, projetos e contatos.
 - **Tom visual:** escuro por padrão, roxo e rosa como destaque, wallpaper em movimento no fundo, cards flutuantes.
@@ -56,26 +56,16 @@ Ordem dos elementos dentro de `<body>`:
 
 ### Projetos atuais
 
-1. Plataforma de Treinos: `https://otavioggm.github.io/Plataforma-de-Treino/`
-2. Letramento Racial: `https://letramento-racial.vercel.app`
-3. INQUIRA - Aprendizagem: `https://otavioggm.github.io/INQUIRA/`
+1. GBChess: `https://otavioggm.github.io/GBChess/`
+2. Plataforma de Treinos: `https://otavioggm.github.io/Plataforma-de-Treino/`
+3. Letramento Racial: `https://letramento-racial.vercel.app`
+4. INQUIRA - Aprendizagem: `https://otavioggm.github.io/INQUIRA/`
 
 ### Contatos
 
 - E-mail: otaviogasparetto@gmail.com
 - LinkedIn: linkedin.com/in/otavioggm
 - GitHub: github.com/OtavioGGM
-
-### Como adicionar um projeto
-
-Copie o bloco abaixo dentro de `#secaoPROJETOS`, depois do último `<ul>`:
-
-```html
-<ul>
-  <a href="URL_DO_PROJETO">
-    <button>Projeto N - Nome</button></a>
-</ul>
-```
 
 ## 5. Arquitetura do `style.css`
 
@@ -196,14 +186,6 @@ python -m http.server 8000
 ```
 
 Sem build. Salvou, recarregou.
-
-## 11. Como pedir ajuda a uma IA
-
-Cole este README e diga só o que mudar. Exemplos:
-
-- "Adicione o Projeto 4 chamado X com link Y."
-- "Corrija o e-mail e o viewport da lista de pendências."
-- "Crie o CSS do menu mobile (`.menu-toggle`, `.menu-extra`, `.menu-aberto`) usando os tokens do tema."
-- "Faça o botão de tema mostrar só ☀️ no escuro e 🌙 no claro."
+## 11. Informação para IAs
 
 Se a IA precisar do código de um arquivo, ela deve pedir **só aquele arquivo**.

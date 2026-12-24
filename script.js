@@ -66,13 +66,14 @@ if (temaSalvo) document.documentElement.setAttribute('data-theme', temaSalvo);
 // Escreve Apaga
 const elemento = document.querySelector(".escreve_apaga");
 const palavrasOriginais = [
-  "Artista 2D",
   "Indie Game Dev",
-  "Designer Gráfico",
-  "Músico",
+  "Artista 2D",
   "Desenvolvedor Web",
-  "Pianista"
+  "Músico Multi-instrumentista",
+  "Pixel Artist",
+  "Designer Gráfico"
 ];
+
 
 let palavras = [];
 let palavraIndex = 0;
