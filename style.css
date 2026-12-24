@@ -12,7 +12,7 @@
 
   /* Tema Escuro (Padrão) */
   --bg-body:        var(--cor-cinza);
-  --bg-image:       url('imagens/PNG/isaacWallpaper.png');
+  --bg-image:       url('imagens/fundos/isaacWallpaper.webp');
   --bg-btn:         #2323236c;
   --bg-hover:       #434142;
 
@@ -33,7 +33,7 @@
 
 [data-theme="light"] {
   --bg-body:        var(--cor-branco);
-  --bg-image:       url('imagens/PNG/isaacLlightWallpaper.png');
+  --bg-image:       url('imagens/fundos/isaacLlightWallpaper.webp');
   --bg-btn:         #dfdede6c;
   --bg-hover:       var(--cor-branco);
 
