@@ -1,4 +1,8 @@
-//Menu Superior
+// Restaura o tema assim que a página carrega (evita piscar a tela)
+const temaSalvo = localStorage.getItem('tema');
+if (temaSalvo) document.documentElement.setAttribute('data-theme', temaSalvo);
+
+// Menu Superior + Botão de Tema
 document.addEventListener('DOMContentLoaded', () => {
   const MenuSuperior = `
     <nav>
@@ -9,14 +13,31 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="#secaoPROJETOS" class="menu-extra">Projetos</a>
         <a href="#secaoCONTATOS" class="menu-extra">Contato</a>
       </div>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Mostrar mais opções do menu">
-        <span class="seta">&#9662;</span>
-      </button>
+      
+      <div class="menu-acoes">
+        <button id="btn-inverter-cores" aria-label="Alternar tema">
+          <span class="icon sun">☀️</span>
+          <span class="icon moon">🌙</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Mostrar mais opções do menu">
+          <span class="seta">▾</span>
+        </button>
+      </div>
     </nav>
   `;
 
   document.getElementById('menu-superior').innerHTML = MenuSuperior;
 
+  // Lógica do botão de tema (agora buscado DEPOIS de ser criado no HTML)
+  const botao = document.getElementById('btn-inverter-cores');
+  botao.addEventListener('click', () => {
+    const atual = document.documentElement.getAttribute('data-theme');
+    const novo = atual === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', novo);
+    localStorage.setItem('tema', novo);
+  });
+
+  // Lógica do menu mobile
   const nav = document.querySelector('#menu-superior nav');
   const toggle = document.getElementById('menuToggle');
 
@@ -25,12 +46,11 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.setAttribute('aria-expanded', aberto);
   });
 
+  // Scroll suave
   const links = document.querySelectorAll('.menu-links a[href^="#"]');
-
   links.forEach(link => {
     link.addEventListener('click', function (e) {
       e.preventDefault();
-
       const targetId = this.getAttribute('href');
       const targetElement = document.querySelector(targetId);
 
@@ -41,27 +61,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      // fecha o menu expandido depois de clicar num link
       nav.classList.remove('menu-aberto');
       toggle.setAttribute('aria-expanded', 'false');
     });
   });
 });
-
-// botao qui muda as cor ai que legal :D
-const botao = document.getElementById('btn-inverter-cores');
-
-botao.addEventListener('click', () => {
-  const atual = document.documentElement.getAttribute('data-theme');
-  const novo = atual === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', novo);
-  localStorage.setItem('tema', novo);
-});
-
-// restaura o tema que colocou assim q carregar
-const temaSalvo = localStorage.getItem('tema');
-if (temaSalvo) document.documentElement.setAttribute('data-theme', temaSalvo);
-
 
 // Escreve Apaga
 const elemento = document.querySelector(".escreve_apaga");
