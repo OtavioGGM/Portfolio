@@ -365,9 +365,12 @@ button:hover {
   color: var(--cor-branco);
 }
 
-.btn-projeto i {
-  font-size: 1.1rem;
+.btn-projeto svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
 }
+
 
 /* ==========================================================================
    6. FOOTER & RESPONSIVIDADE
